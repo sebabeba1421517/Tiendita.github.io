@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduMaster – Cursos</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #f1f1f1;
+      background: #0b0b14;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 15, 25, 0.6);
+      backdrop-filter: blur(15px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2.5rem;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.6rem;
+      color: #00e0ff;
+    }
+
+    nav a {
+      margin: 0 1rem;
+      text-decoration: none;
+      color: #e8e8e8;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #00e0ff;
+      text-shadow: 0 0 10px #00e0ff;
+    }
+
+    /* ======== HERO MODERNO PREMIUM ======== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(5, 10, 20, 0.95)),
+                  url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      background-attachment: fixed;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(0,224,255,0.25), transparent 70%);
+      animation: pulse 6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.8; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 2rem;
+      animation: fadeInUp 1.2s ease forwards;
+    }
+
+    .hero h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3.2rem;
+      background: linear-gradient(90deg, #00e0ff, #0077ff);
+      -webkit-background-clip: text; /* Para navegadores como Chrome y Safari */
+      background-clip: text; /* Para otros navegadores que no requieren el prefijo */
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(0, 224, 255, 0.4);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #cfd9e4;
+      max-width: 650px;
+      margin: 0 auto 2rem;
+      line-height: 1.6;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #00e0ff, #0077ff);
+      color: white;
+      border: none;
+      border-radius: 40px;
+      padding: 0.9rem 2rem;
+      font-size: 1rem;
+      margin-top: 1rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+      box-shadow: 0 0 20px rgba(0,224,255,0.4);
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.07);
+      box-shadow: 0 0 30px rgba(0,224,255,0.7);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>EduMaster</h1>
+    <nav id="navbar">
+      <a href="index.html">Inicio</a>
+      <a href="cursos.html">Cursos</a>
+      <a href="Registrarse.html" id="link-registrarse">Registrarse</a>
+      <a href="Login.html" id="link-entrar">Login</a>
+      <a href="asesorias.html">Asesorías</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Desarrolla tu Futuro Profesional</h2>
+      <p>Perfecciona tus habilidades en tecnología, programación y desarrollo profesional con programas diseñados por expertos del sector.</p>
+      <a href="cursos.html">
+        <button class="btn-primary">Explorar Cursos</button>
+      </a>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const usuarioActivo = JSON.parse(localStorage.getItem("usuarioActivo"));
+      if (usuarioActivo) {
+        // Ocultamos los links de Entrar y Registrarse
+        const linkEntrar = document.getElementById('link-entrar');
+        const linkRegistrarse = document.getElementById('link-registrarse');
+        if (linkEntrar) linkEntrar.style.display = 'none';
+        if (linkRegistrarse) linkRegistrarse.style.display = 'none';
+
+        // Agregamos saludo y botón de cerrar sesión
+        const nav = document.getElementById('navbar');
+
+        const saludo = document.createElement('span');
+        saludo.textContent = `Hola, ${usuarioActivo.nombre}`;
+        saludo.style.color = '#00e0ff';
+        saludo.style.marginRight = '15px';
+        saludo.style.fontWeight = '600';
+
+        const logoutBtn = document.createElement('a');
+        logoutBtn.href = "#";
+        logoutBtn.textContent = 'Cerrar sesión';
+        logoutBtn.style.color = '#ff4e4e';
+        logoutBtn.style.fontWeight = '600';
+        logoutBtn.onclick = () => {
+          localStorage.removeItem('usuarioActivo');
+          window.location.reload();
+        };
+
+        nav.appendChild(saludo);
+        nav.appendChild(logoutBtn);
+      }
+    });
+  </script>
+</body>
+
+</html>
+
+<!-- ================== OFERTA ACADÉMICA ================== -->
+<section class="oferta-academica" data-animate>
+  <h3 class="section-title">Oferta Académica</h3>
+  <p class="section-subtitle">Explora nuestras áreas de conocimiento diseñadas para potenciar tu desarrollo profesional.</p>
+
+  <div class="grid-cards">
+
+    <!-- DERECHO -->
+    <div class="course-card">
+      <div class="course-img" style="background-image:url('https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+      <div class="course-body">
+        <span class="course-tag">Ciencias Sociales</span>
+        <h3 class="course-title">Derecho</h3>
+        <p class="course-desc">Comprende las bases jurídicas y el sistema legal con docentes expertos en derecho civil, penal y constitucional.</p>
+        <div class="course-meta">
+          <span class="coach">Dr. Mario Alzamora · 40h</span>
+          <a href="curso-derecho.html" class="btn-outline-accent">Ver Curso</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRAMACIÓN -->
+    <div class="course-card">
+      <div class="course-img" style="background-image:url('https://images.pexels.com/photos/1181681/pexels-photo-1181681.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+      <div class="course-body">
+        <span class="course-tag">Tecnología</span>
+        <h3 class="course-title">Programación</h3>
+        <p class="course-desc">Aprende los lenguajes más utilizados en la industria: Python, C++, JavaScript y más con un enfoque práctico.</p>
+        <div class="course-meta">
+          <span class="coach">Ing. Carlos Rojas · 50h</span>
+          <a href="curso-programacion.html" class="btn-outline-accent">Ver Curso</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MATEMÁTICA -->
+    <div class="course-card">
+      <div class="course-img" style="background-image:url('https://images.pexels.com/photos/1181695/pexels-photo-1181695.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+      <div class="course-body">
+        <span class="course-tag">Ciencia</span>
+        <h3 class="course-title">Matemática</h3>
+        <p class="course-desc">Desarrolla pensamiento lógico y habilidades analíticas con cursos de álgebra, cálculo y estadística aplicada.</p>
+        <div class="course-meta">
+          <span class="coach">MSc. Ana Delgado · 45h</span>
+          <a href="#" class="btn-outline-accent">Ver Curso</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- INGLÉS -->
+    <div class="course-card">
+      <div class="course-img" style="background-image:url('https://images.pexels.com/photos/937481/pexels-photo-937481.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+      <div class="course-body">
+        <span class="course-tag">Idiomas</span>
+        <h3 class="course-title">Inglés</h3>
+        <p class="course-desc">Mejora tus habilidades comunicativas en inglés con cursos desde nivel básico hasta avanzado con certificación.</p>
+        <div class="course-meta">
+          <span class="coach">Prof. Emily Smith · 60h</span>
+          <a href="curso-ingles.html" class="btn-outline-accent">Ver Curso</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BIOLOGÍA -->
+    <div class="course-card">
+      <div class="course-img" style="background-image:url('https://images.pexels.com/photos/3779425/pexels-photo-3779425.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+      <div class="course-body">
+        <span class="course-tag">Ciencias Naturales</span>
+        <h3 class="course-title">Biología</h3>
+        <p class="course-desc">Explora el estudio de los seres vivos, su estructura, evolución y genética con recursos visuales y laboratorios virtuales.</p>
+        <div class="course-meta">
+          <span class="coach">Dra. Sofía Torres · 55h</span>
+          <a href="#" class="btn-outline-accent">Ver Curso</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.oferta-academica {
+  text-align: center;
+  padding: 100px 50px;
+  background: linear-gradient(180deg, #0e1217 0%, #111a23 100%);
+}
+
+.section-title {
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  color: #b0b8c2;
+  font-size: 1.1rem;
+  margin-bottom: 50px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 35px;
+  justify-content: center;
+}
+
+/* ====== Tarjetas ====== */
+.course-card {
+  background: #132033;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.5);
+}
+
+/* ====== Imagen del profesor ====== */
+.course-img {
+  width: 100%;
+  height: 240px;
+  background-size: cover;
+  background-position: top center;
+  position: relative;
+  transition: transform 0.4s ease;
+  filter: brightness(0.85);
+}
+
+.course-card:hover .course-img {
+  transform: scale(1.05);
+  filter: brightness(1);
+}
+
+/* ====== Contenido ====== */
+.course-body {
+  padding: 25px;
+  text-align: left;
+  color: #d8e1ea;
+}
+
+.course-tag {
+  display: inline-block;
+  background: #0f2a18;
+  color: #9cff2e;
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.course-title {
+  font-size: 1.3rem;
+  color: #fff;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+.course-desc {
+  font-size: 0.95rem;
+  color: #c3ccd7;
+  margin: 10px 0 20px;
+  line-height: 1.6;
+}
+
+.course-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.coach {
+  font-size: 0.85rem;
+  color: #9ca7b4;
+}
+
+/* ====== Botón ====== */
+.btn-outline-accent {
+  background: transparent;
+  border: 2px solid #9cff2e;
+  color: #9cff2e;
+  padding: 8px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-accent:hover {
+  background-color: #9cff2e;
+  color: #000;
+}
+
+/* ====== Animación Fade-Up ====== */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+[data-animate].visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+
+<script>
+document.addEventListener("scroll", () => {
+  document.querySelectorAll("[data-animate]").forEach((el) => {
+    const pos = el.getBoundingClientRect().top;
+    const screen = window.innerHeight;
+    if (pos < screen - 100) el.classList.add("visible");
+  });
+});
+</script>
+<!-- ================= CURSOS ESPECIALIZADOS ================= -->
+<section id="cursos" class="cursos-especializados">
+  <div class="container">
+    <h2 class="titulo-seccion">Cursos Especializados</h2>
+    <p class="subtitulo-seccion">Explora nuestros cursos en diferentes áreas de conocimiento.</p>
+
+    <!-- Filtros -->
+    <div class="filtros">
+      <button class="filtro-btn active">Todos</button>
+      <button class="filtro-btn">Programación</button>
+      <button class="filtro-btn">Matemática</button>
+      <button class="filtro-btn">Derecho</button>
+      <button class="filtro-btn">Biología</button>
+    </div>
+
+    <div class="cursos-grid">
+      <!-- Programación -->
+      <div class="curso-item programacion">
+        <div class="curso-imagen">
+          <img src="https://via.placeholder.com/350x200?text=Programación" alt="Programación">
+        </div>
+        <div class="curso-info">
+          <h4>Programación: Python</h4>
+          <p><strong>Instructor:</strong> Ing. Carlos Rojas</p>
+          <p><strong>Duración:</strong> 50 horas</p>
+          <a href="#" class="ver-curso-btn">Ver Curso</a>
+        </div>
+      </div>
+
+      <!-- Matemática -->
+      <div class="curso-item matematica">
+        <div class="curso-imagen">
+          <img src="https://via.placeholder.com/350x200?text=Matemática" alt="Matemática">
+        </div>
+        <div class="curso-info">
+          <h4>Matemática: Álgebra</h4>
+          <p><strong>Instructor:</strong> MSc. Ana Delgado</p>
+          <p><strong>Duración:</strong> 45 horas</p>
+          <a href="#" class="ver-curso-btn">Ver Curso</a>
+        </div>
+      </div>
+
+      <!-- Derecho -->
+      <div class="curso-item derecho">
+        <div class="curso-imagen">
+          <img src="https://via.placeholder.com/350x200?text=Derecho" alt="Derecho">
+        </div>
+        <div class="curso-info">
+          <h4>Derecho: Introducción al Derecho</h4>
+          <p><strong>Instructor:</strong> Dr. Mario Alzamora</p>
+          <p><strong>Duración:</strong> 40 horas</p>
+          <a href="#" class="ver-curso-btn">Ver Curso</a>
+        </div>
+      </div>
+
+      <!-- Biología -->
+      <div class="curso-item biologia">
+        <div class="curso-imagen">
+          <img src="https://via.placeholder.com/350x200?text=Biología" alt="Biología">
+        </div>
+        <div class="curso-info">
+          <h4>Biología: Genética</h4>
+          <p><strong>Instructor:</strong> Dr. Luis Morales</p>
+          <p><strong>Duración:</strong> 55 horas</p>
+          <a href="#" class="ver-curso-btn">Ver Curso</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= ESTILOS ================= -->
+<style>
+/* Estilos Generales */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.titulo-seccion {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.subtitulo-seccion {
+  text-align: center;
+  color: #d1d5db;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+.filtros {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.filtro-btn {
+  background-color: #2a2d34;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filtro-btn.active {
+  background-color: #9be74e;
+}
+
+.filtro-btn:hover {
+  background-color: #3a434e;
+}
+
+/* Grid de Cursos */
+.cursos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.curso-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #1e2328;
+  border-radius: 15px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(0, 180, 216, 0.1);
+}
+
+.curso-item:hover {
+  background-color: #252A2F;
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 180, 216, 0.2);
+}
+
+.curso-imagen img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.curso-info h4 {
+  font-size: 1.3rem;
+  color: #fff;
+  margin: 0;
+}
+
+.curso-info p {
+  color: #d1d5db;
+  font-size: 0.95rem;
+  margin: 5px 0;
+}
+
+.ver-curso-btn {
+  background-color: #9be74e;
+  color: #fff;
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.ver-curso-btn:hover {
+  background-color: #7db63f;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .filtros {
+    flex-direction: column;
+  }
+
+  .curso-item {
+    padding: 15px;
+  }
+
+  .curso-info h4 {
+    font-size: 1.1rem;
+  }
+
+  .curso-info p {
+    font-size: 0.9rem;
+  }
+}
+</style>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+  // Filtrar por categorías
+  const filtros = document.querySelectorAll('.filtro-btn');
+  const items = document.querySelectorAll('.curso-item');
+
+  filtros.forEach(filtro => {
+    filtro.addEventListener('click', () => {
+      // Eliminar la clase active del filtro actual
+      filtros.forEach(btn => btn.classList.remove('active'));
+      filtro.classList.add('active');
+
+      const categoria = filtro.innerText.toLowerCase();
+      
+      // Mostrar/ocultar items según la categoría seleccionada
+      items.forEach(item => {
+        if (categoria === 'todos' || item.classList.contains(categoria.toLowerCase())) {
+          item.style.display = 'flex';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+
+
+<!-- ================== APRENDE DE LOS MEJORES PROFESIONALES ================== -->
+<section class="profesionales-section parallax">
+  <div class="container text-center">
+    <h2>Aprende de los mejores profesionales</h2>
+    <p>Todos nuestros cursos son creados con profesionales destacados de habla hispana que trabajan en lo que enseñan.</p>
+    <a href="cursos.html" class="btn-suscripcion">Ver cursos →</a>
+
+    <!-- ======= SLIDER ======= -->
+    <div class="slider">
+      <div class="slide-track">
+        <div class="prof-card">
+          <img src="https://images.pexels.com/photos/1181695/pexels-photo-1181695.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Aileen Mendoza">
+          <div class="prof-info">
+            <h5>Aileen Mendoza</h5>
+            <p>Arquitecta / Especialista en Sostenibilidad</p>
+          </div>
+        </div>
+
+        <div class="prof-card">
+          <img src="https://images.pexels.com/photos/937481/pexels-photo-937481.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Noel Rojas">
+          <div class="prof-info">
+            <h5>Noel Rojas</h5>
+            <p>Arquitecto / Especialista BIM</p>
+          </div>
+        </div>
+
+        <div class="prof-card">
+          <img src="https://images.pexels.com/photos/3779425/pexels-photo-3779425.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Ignacio Sottini">
+          <div class="prof-info">
+            <h5>Ignacio Sottini</h5>
+            <p>Arquitecto / CEO Estudiorama</p>
+          </div>
+        </div>
+
+        <div class="prof-card">
+          <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Claudia Weis">
+          <div class="prof-info">
+            <h5>Claudia Weis</h5>
+            <p>Arquitecta / Directora Creativa</p>
+          </div>
+        </div>
+
+        <div class="prof-card">
+          <img src="https://images.pexels.com/photos/3984849/pexels-photo-3984849.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Carlos Ruiz">
+          <div class="prof-info">
+            <h5>Carlos Ruiz</h5>
+            <p>Ingeniero / Desarrollador Full Stack</p>
+          </div>
+        </div>
+
+        <div class="prof-card">
+          <img src="https://images.pexels.com/photos/1181681/pexels-photo-1181681.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Lucía Torres">
+          <div class="prof-info">
+            <h5>Lucía Torres</h5>
+            <p>Diseñadora UX/UI / Figma Expert</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ====== Sección con Parallax ====== */
+.profesionales-section {
+  position: relative;
+  color: #fff;
+  padding: 100px 0;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.profesionales-section.parallax::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1600");
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+  opacity: 0.25;
+}
+
+/* ====== Títulos y botón ====== */
+.profesionales-section h2 {
+  font-weight: 700;
+  font-size: 2.3rem;
+  margin-bottom: 10px;
+}
+
+.profesionales-section p {
+  color: #cccccc;
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto 35px;
+}
+
+.btn-suscripcion {
+  background-color: #9cff2e;
+  color: #000;
+  font-weight: 600;
+  padding: 12px 35px;
+  border-radius: 10px;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 60px;
+  transition: 0.3s;
+}
+
+.btn-suscripcion:hover {
+  background-color: #b4ff5a;
+}
+
+/* ====== Slider Profesional ====== */
+.slider {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  margin: auto;
+}
+
+.slide-track {
+  display: flex;
+  width: calc(300px * 10);
+  animation: scroll 40s linear infinite;
+}
+
+.prof-card {
+  background-color: rgba(38, 38, 38, 0.9);
+  border-radius: 14px;
+  overflow: hidden;
+  width: 280px;
+  margin: 0 15px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+.prof-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.prof-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.prof-info {
+  padding: 15px 15px 20px;
+  text-align: left;
+}
+
+.prof-info h5 {
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 5px;
+  font-size: 1rem;
+}
+
+.prof-info p {
+  color: #b3b3b3;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* ====== Animación del slider ====== */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-300px * 5));
+  }
+}
+
+/* Fade-up al aparecer */
+.profesionales-section {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+</style>
+
+<script>
+document.addEventListener("scroll", () => {
+  const section = document.querySelector(".profesionales-section");
+  const position = section.getBoundingClientRect().top;
+  const screen = window.innerHeight;
+  if (position < screen - 100) {
+    section.style.opacity = "1";
+    section.style.transform = "translateY(0)";
+  }
+});
+</script>
+
+<!-- ==============================
+     SECCIÓN: COMUNIDAD GLOBAL (Versión Propia)
+================================== -->
+<section class="community-section">
+  <div class="community-container">
+    <!-- Visual interactivo -->
+    <div class="community-visual">
+      <div class="circle circle1"></div>
+      <div class="circle circle2"></div>
+      <div class="circle circle3"></div>
+      <div class="user user1"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt="user"></div>
+      <div class="user user2"><img src="https://randomuser.me/api/portraits/men/62.jpg" alt="user"></div>
+      <div class="user user3"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="user"></div>
+      <div class="user user4"><img src="https://randomuser.me/api/portraits/men/39.jpg" alt="user"></div>
+      <div class="user user5"><img src="https://randomuser.me/api/portraits/women/51.jpg" alt="user"></div>
+    </div>
+
+    <!-- Texto -->
+    <div class="community-text">
+      <h2>Aprende en comunidad y conecta con el mundo</h2>
+      <p>
+        Forma parte de una comunidad internacional de <strong>profesionales y estudiantes</strong> que 
+        impulsan su desarrollo con <strong>EduMaster</strong>. Comparte ideas, aprende en red 
+        y potencia tu crecimiento personal y profesional.
+      </p>
+
+      <!-- Redes sociales -->
+      <div class="social-icons">
+        <a href="#" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" title="Discord"><i class="fa-brands fa-discord"></i></a>
+        <a href="#" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+
+      <!-- Botón para unirse -->
+      <a href="cursos.html" class="btn-green">Únete a EduMaster</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     ESTILOS
+================================== -->
+<style>
+.community-section {
+  background: radial-gradient(circle at 20% 30%, #0f1b2d, #09111c 80%);
+  color: white;
+  padding: 100px 10%;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+.community-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+/* === ELEMENTO VISUAL === */
+.community-visual {
+  position: relative;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  animation: rotate 40s linear infinite;
+  filter: drop-shadow(0 0 25px rgba(62,211,184,0.15));
+}
+
+.circle {
+  position: absolute;
+  border: 1.5px dashed rgba(62,211,184,0.6);
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: spin 60s linear infinite;
+}
+
+.circle1 { width: 450px; height: 450px; top: 0; left: 0; }
+.circle2 { width: 300px; height: 300px; top: 75px; left: 75px; }
+.circle3 { width: 150px; height: 150px; top: 150px; left: 150px; }
+
+.user {
+  position: absolute;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #3ED3B8;
+  box-shadow: 0 0 20px rgba(62,211,184,0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.user img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(62,211,184,0.6);
+}
+
+/* Posiciones de usuarios */
+.user1 { top: 0; left: 200px; }
+.user2 { top: 100px; right: 0; }
+.user3 { bottom: 30px; right: 150px; }
+.user4 { bottom: 100px; left: 0; }
+.user5 { top: 220px; left: 130px; }
+
+/* === TEXTO === */
+.community-text {
+  max-width: 520px;
+}
+
+.community-text h2 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #3ED3B8;
+}
+
+.community-text p {
+  font-size: 1.1rem;
+  color: #cfd8dc;
+  margin-bottom: 30px;
+  line-height: 1.7;
+}
+
+.social-icons {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.social-icons a {
+  color: #3ED3B8;
+  font-size: 1.5rem;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #76ffdf;
+  transform: scale(1.2);
+}
+
+.btn-green {
+  display: inline-block;
+  background-color: #3ED3B8;
+  color: #111;
+  font-weight: 600;
+  padding: 13px 32px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.btn-green:hover {
+  background-color: #2bb8a0;
+  transform: translateY(-3px);
+}
+
+/* === ANIMACIONES === */
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+  .community-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .community-visual {
+    margin-bottom: 40px;
+    width: 350px;
+    height: 350px;
+  }
+  .community-text h2 {
+    font-size: 2rem;
+  }
+  .user {
+    width: 60px;
+    height: 60px;
+  }
+}
+</style>
+
+<!-- Carga actualizada de Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- ================= PIE DE PÁGINA ================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-secciones">
+      
+      <!-- Sección Categorías -->
+      <div class="footer-item">
+        <h4>Categorías</h4>
+        <ul>
+          <li><a href="#">1</a></li>
+          <li><a href="#">2</a></li>
+          <li><a href="#">Ver más</a></li>
+        </ul>
+      </div>
+
+      <!-- Sección Software -->
+      <div class="footer-item">
+        <h4>Software</h4>
+        <ul>
+          <li><a href="#">1</a></li>
+          <li><a href="#">2</a></li>
+          <li><a href="#">3</a></li>
+          <li><a href="#">4</a></li>
+          <li><a href="#">5</a></li>
+          <li><a href="#">6</a></li>
+        </ul>
+      </div>
+
+      <!-- Sección Contacto -->
+      <div class="footer-item">
+        <h4>Contacto</h4>
+        <p><i class="fas fa-envelope"></i> <a href="mailto:hola@arceux.net">sebas17lgsw@gmail.com</a></p>
+        <p><i class="fas fa-phone-alt"></i> <a href="tel:+51917455655">+51 917 455 655</a></p>
+      </div>
+
+      <!-- Sección Información -->
+      <div class="footer-item">
+        <h4>Información</h4>
+        <p><i class="fas fa-dollar-sign"></i> <a href="#">Elegir moneda</a></p>
+        <p><i class="fas fa-language"></i> <a href="#">Español</a></p>
+      </div>
+
+      <!-- Sección Redes Sociales -->
+      <div class="footer-item">
+        <h4>Síguenos</h4>
+        <div class="social-icons">
+          <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Sección Libro de Reclamaciones -->
+      <div class="footer-item">
+        <h4>Libro de Reclamaciones</h4>
+        <a href="#" class="reclamaciones-link"><i class="fas fa-book"></i> Ver libro de reclamaciones</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= ESTILOS PIE DE PÁGINA ================= -->
+<style>
+.footer {
+  background-color: #121212;
+  color: #fff;
+  padding: 60px 0;
+}
+
+.footer-secciones {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.footer-item {
+  flex: 1;
+  min-width: 250px;
+  margin-bottom: 40px;
+}
+
+.footer-item h4 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #9be74e;
+  margin-bottom: 20px;
+}
+
+.footer-item ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-item ul li {
+  margin-bottom: 10px;
+}
+
+.footer-item ul li a {
+  color: #d1d5db;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.footer-item ul li a:hover {
+  color: #9be74e;
+}
+
+.footer-item p {
+  margin: 10px 0;
+}
+
+.footer-item a {
+  color: #d1d5db;
+  text-decoration: none;
+}
+
+.footer-item a:hover {
+  color: #9be74e;
+}
+
+.social-icons a {
+  color: #9be74e;
+  font-size: 1.5rem;
+  margin-right: 10px;
+  transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #fff;
+  transform: scale(1.2);
+}
+
+.reclamaciones-link {
+  color: #d1d5db;
+  font-size: 1rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+
+.reclamaciones-link i {
+  margin-right: 8px;
+}
+
+.reclamaciones-link:hover {
+  color: #9be74e;
+}
+
+@media (max-width: 768px) {
+  .footer-secciones {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-item {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .footer-item ul li a {
+    font-size: 0.95rem;
+  }
+}
+</style>
+
+<!-- Incluir FontAwesome para los íconos -->
+<script src="https://kit.fontawesome.com/a076d05399.js"></script>
+
+  <footer>
+    <p>© 2025 EduMaster. Todos los derechos reservados. | Diseñado por <a href="#">Wilmer</a></p>
+  </footer>
+
+  <script>
+    const elements = document.querySelectorAll("[data-animate]");
+    const reveal = () => {
+      const trigger = window.innerHeight * 0.9;
+      elements.forEach(el => {
+        const rect = el.getBoundingClientRect().top;
+        if (rect < trigger) el.classList.add("visible");
+      });
+    };
+    window.addEventListener("scroll", reveal);
+    reveal();
+  </script>
+</body>
+</html>

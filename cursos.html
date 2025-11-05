@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cursos • EduMaster Elite</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      --muted: #6b7076;
+      --gold: #ffb700;
+      --shadow-1: 0 10px 30px rgba(7,16,32,0.15);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg-gradient);
+      background-size: 400% 400%;
+      animation: bgMove 12s ease infinite;
+      color: #0b1220;
+      display: flex;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Barra lateral */
+    .sidebar {
+      width: 250px;
+      background: linear-gradient(180deg, #190A33, #37045A, #53007E);
+      color: #fff;
+      min-height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 4px 0 25px rgba(0,0,0,0.4);
+    }
+
+    .sidebar .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 40px;
+    }
+
+    .sidebar .crest {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #FFD700, #FFA500);
+      display: grid;
+      place-items: center;
+      color: #000;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 0 15px rgba(255,215,0,0.6);
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .menu a {
+      color: rgba(255,255,255,0.9);
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .menu a:hover {
+      color: var(--gold);
+      transform: translateX(6px) scale(1.05);
+    }
+
+    .sidebar footer {
+      color: rgba(255,255,255,0.6);
+      font-size: 13px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    /* Contenido principal */
+    main {
+      margin-left: 260px;
+      padding: 40px 50px;
+      width: 100%;
+    }
+
+    /* Buscador */
+    .search-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.95);
+      border-radius: 14px;
+      box-shadow: var(--shadow-1);
+      padding: 14px 20px;
+      gap: 10px;
+      margin-bottom: 40px;
+      border: 1px solid rgba(255,255,255,0.3);
+      max-width: 650px;
+      margin-inline: auto;
+    }
+
+    .search-container input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: transparent;
+    }
+
+    .search-container button {
+      background: linear-gradient(90deg, #ff9900, #ffcc00);
+      border: none;
+      color: #000;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .3s ease;
+    }
+
+    .search-container button:hover {
+      background: linear-gradient(90deg, #ffcc00, #ff9900);
+      transform: scale(1.05);
+    }
+
+    /* Grid de cursos */
+    .courses {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 28px;
+    }
+
+    .course {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: all .3s ease;
+      filter: grayscale(100%);
+    }
+
+    .course:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 18px 35px rgba(0,0,0,0.4);
+      filter: grayscale(0%);
+    }
+
+    .media {
+      height: 190px;
+      border-radius: 10px;
+      background-position: center;
+      background-size: cover;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: #000;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary, .btn-secondary {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #111, #333);
+      color: white;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(90deg, #333, #111);
+      transform: scale(1.05);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(0,0,0,0.2);
+      background: #fff;
+      color: #000;
+    }
+
+    .btn-secondary:hover {
+      background: #f0f0f0;
+    }
+
+    .no-results {
+      text-align: center;
+      color: #fff;
+      font-size: 18px;
+      margin-top: 30px;
+      font-weight: 500;
+      display: none;
+      background: rgba(0,0,0,0.3);
+      padding: 10px 20px;
+      border-radius: 8px;
+      width: fit-content;
+      margin-inline: auto;
+    }
+
+    @media(max-width: 850px) {
+      .sidebar { display: none; }
+      main { margin-left: 0; padding: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="crest">E</div>
+        <span>EduMaster</span>
+      </div>
+      <nav class="menu">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+      </nav>
+    </div>
+    <footer>© 2025 EduMaster Elite</footer>
+  </aside>
+
+  <main>
+    <div class="search-container">
+      <i class="fa-solid fa-magnifying-glass" style="color:#555;"></i>
+      <input type="text" placeholder="Buscar cursos..." />
+      <button>Buscar</button>
+    </div>
+
+    <section class="courses">
+      <!-- Cursos -->
+      <div class="course"><div class="media" style="background-image:url('https://i.imgur.com/QN7EIrS.jpg');"></div><h3 class="title">Programación en Python</h3><p class="desc">Aprende a programar desde cero con Python, el lenguaje más usado en IA y análisis de datos.</p><div class="meta-row"><span>20 lecciones</span><span>Duración: 10h</span></div><div class="cta-row"><button class="btn-primary">Inscribirse</button><button class="btn-secondary">Detalles</button></div></div>
+
+      <div class="course"><div class="media" style="background-image:url('https://i.imgur.com/JgHaxnD.jpg');"></div><h3 class="title">Diseño Web con HTML y CSS</h3><p class="desc">Crea sitios web profesionales desde cero con HTML5, CSS3 y buenas prácticas de diseño.</p><div class="meta-row"><span>25 lecciones</span><span>Duración: 12h</span></div><div class="cta-row"><button class="btn-primary">Inscribirse</button><button class="btn-secondary">Detalles</button></div></div>
+
+      <div class="course"><div class="media" style="background-image:url('https://i.imgur.com/gUjW9Cn.jpg');"></div><h3 class="title">JavaScript Moderno</h3><p class="desc">Domina la programación web interactiva con JavaScript ES6+, funciones, arrays y APIs.</p><div class="meta-row"><span>18 lecciones</span><span>Duración: 8h</span></div><div class="cta-row"><button class="btn-primary">Inscribirse</button><button class="btn-secondary">Detalles</button></div></div>
+
+      <div class="course"><div class="media" style="background-image:url('https://i.imgur.com/7bN6r3r.jpg');"></div><h3 class="title">Desarrollo con React.js</h3><p class="desc">Aprende a construir aplicaciones web modernas con React, componentes y hooks.</p><div class="meta-row"><span>30 lecciones</span><span>Duración: 15h</span></div><div class="cta-row"><button class="btn-primary">Inscribirse</button><button class="btn-secondary">Detalles</button></div></div>
+
+      <div class="course"><div class="media" style="background-image:url('https://i.imgur.com/SkWjGpE.jpg');"></div><h3 class="title">Bases de Datos SQL</h3><p class="desc">Aprende a manejar bases de datos relacionales con MySQL y PostgreSQL.</p><div class="meta-row"><span>22 lecciones</span><span>Duración: 11h</span></div><div class="cta-row"><button class="btn-primary">Inscribirse</button><button class="btn-secondary">Detalles</button></div></div>
+
+      <div class="course"><div class="media" style="background-image:url('https://i.imgur.com/GosvAbI.jpg');"></div><h3 class="title">Ciberseguridad para Principiantes</h3><p class="desc">Aprende los fundamentos de seguridad informática y protección de datos personales.</p><div class="meta-row"><span>19 lecciones</span><span>Duración: 9h</span></div><div class="cta-row"><button class="btn-primary">Inscribirse</button><button class="btn-secondary">Detalles</button></div></div>
+
+      <div class="course"><div class="media" style="background-image:url('https://i.imgur.com/UiCkQb3.jpg');"></div><h3 class="title">Machine Learning</h3><p class="desc">Explora los algoritmos que hacen posible la inteligencia artificial moderna.</p><div class="meta-row"><span>28 lecciones</span><span>Duración: 14h</span></div><div class="cta-row"><button class="btn-primary">Inscribirse</button><button class="btn-secondary">Detalles</button></div></div>
+
+      <div class="course"><div class="media" style="background-image:url('https://i.imgur.com/9OBh9I4.jpg');"></div><h3 class="title">Diseño UX/UI</h3><p class="desc">Aprende a crear interfaces intuitivas y atractivas que encantan a los usuarios.</p><div class="meta-row"><span>21 lecciones</span><span>Duración: 10h</span></div><div class="cta-row"><button class="btn-primary">Inscribirse</button><button class="btn-secondary">Detalles</button></div></div>
+
+      <div class="course"><div class="media" style="background-image:url('https://i.imgur.com/zO4iKjp.jpg');"></div><h3 class="title">Marketing Digital</h3><p class="desc">Domina estrategias de SEO, redes sociales y publicidad digital.</p><div class="meta-row"><span>24 lecciones</span><span>Duración: 12h</span></div><div class="cta-row"><button class="btn-primary">Inscribirse</button><button class="btn-secondary">Detalles</button></div></div>
+
+      <div class="course"><div class="media" style="background-image:url('https://i.imgur.com/8IQZLcx.jpg');"></div><h3 class="title">Excel Profesional</h3><p class="desc">Aprende funciones avanzadas, tablas dinámicas y automatización con macros.</p><div class="meta-row"><span>16 lecciones</span><span>Duración: 7h</span></div><div class="cta-row"><button class="btn-primary">Inscribirse</button><button class="btn-secondary">Detalles</button></div></div>
+    </section>
+
+    <div class="no-results">⚠️ No se encontraron cursos con ese término.</div>
+  </main>
+
+  <script>
+    const input = document.querySelector(".search-container input");
+    const button = document.querySelector(".search-container button");
+    const courses = document.querySelectorAll(".course");
+    const noResults = document.querySelector(".no-results");
+
+    function buscarCursos() {
+      const texto = input.value.toLowerCase().trim();
+      let encontrados = 0;
+
+      courses.forEach(course => {
+        const titulo = course.querySelector(".title").textContent.toLowerCase();
+        const desc = course.querySelector(".desc").textContent.toLowerCase();
+
+        if (titulo.includes(texto) || desc.includes(texto)) {
+          course.style.display = "flex";
+          encontrados++;
+        } else {
+          course.style.display = "none";
+        }
+      });
+
+      noResults.style.display = encontrados === 0 ? "block" : "none";
+    }
+
+    button.addEventListener("click", buscarCursos);
+    input.addEventListener("keyup", buscarCursos);
+  </script>
+</body>
+</html>
